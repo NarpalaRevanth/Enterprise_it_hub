@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Oxygen:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Plus Jakarta Sans", "Oxygen", sans-serif;
+  --font-body: "Inter", "Noto Sans JP", sans-serif;
+  --font-oxygen: "Oxygen", sans-serif;
+  --font-noto: "Noto Sans JP", sans-serif;
+
+  --color-primary: #006290;
+  --color-primary-container: #007bb4;
+  --color-secondary: #7c45a7;
+  --color-tertiary: #ba0a06;
+  --color-surface: #f9f9f9;
+  --color-on-surface: #1a1c1c;
+  --color-on-surface-variant: #3f4850;
+  --color-surface-container-low: #f3f3f3;
+  --color-surface-container-lowest: #ffffff;
+  --color-outline-variant: #bec7d2;
+}
+
+@layer utilities {
+  .avaya-gradient-text {
+    background: linear-gradient(135deg, #0194D7 0%, #DA291C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .avaya-gradient-bg {
+    background: linear-gradient(135deg, #0194D7 0%, #DA291C 100%);
+  }
+
+  .kinetic-card-reveal {
+    transition: transform 0.3s ease;
+  }
+
+  .kinetic-card-reveal:hover {
+    transform: translate(-4px, -4px);
+  }
+
+  .asymmetric-card {
+    border-radius: 4px 4px 40px 4px;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-surface font-body text-on-surface antialiased;
+  }
+}
+
+.status-tag {
+  background-color: #E0F9DC;
+  color: #000000;
+  border-left: 3px solid #63C558;
+}
+
+.offset-frame-shadow {
+  position: relative;
+}
+
+.offset-frame-shadow::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: -4px;
+  bottom: -4px;
+  background: linear-gradient(135deg, #006290, #007BB4);
+  z-index: -1;
+  border-radius: 4px 4px 40px 4px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.group:hover .offset-frame-shadow::before {
+  opacity: 1;
+}
